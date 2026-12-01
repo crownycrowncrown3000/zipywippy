@@ -1,9 +1,7 @@
-
 local PhysicsService = game:GetService("PhysicsService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
-local EXCLUDED_USERNAME = "Roblox"
 local PARTS_PER_FRAME = 15
 local PART_LIFETIME = 45
 local SPAWN_RADIUS = 45
@@ -17,9 +15,6 @@ local TACO_TEXTURE_ID = "rbxassetid://14846834"
 local TACO_COLLISION_GROUP = "RainbowTacos"
 
 local player = Players.LocalPlayer
-if player.Name == EXCLUDED_USERNAME then
-	return
-end
 
 local okGroup, groupErr = pcall(function()
 	PhysicsService:RegisterCollisionGroup(TACO_COLLISION_GROUP)
