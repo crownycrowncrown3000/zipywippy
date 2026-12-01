@@ -1,4 +1,15 @@
+--[[
+                                                         ▄▄░▀▀▄                                                                            
+                                                         █  ▓█                                                                             
+  ▀▄▄▄ ▄▄▄▀     ▄▀▀█▀▀█▀▄▄     ▀▄▄▄▄▄▄▄▀   ▄▀▀█▀▀█▀▄▄    █░░▀█    ▀▄▄▄▄▄▄▄▀     ▀▄▄▄▄▄▄▄▀          ▀▄▄▄▄▄▄▄▀     ▀▄▄▄▄▄▄▄▀     ▄▀▀█▀▀█▀▄▄  
+ ██▓██ ██▓██   █ ░▒█  ▒█▓█░   ██▓██▀██▓█  █ ░▒█  ▒█▓█░    ▀▀▀    ██▓██▀██▓██   ██▓██▀██▓██        ██▓██▀██▓██   ██▓██▀██▓██   █ ░▒█  ▒█▓█░ 
+█▓▒▓     ▓▒▓█ █▒░▒░   ░▓▀▀▀  █▓▒▓ ▌ ▐ ▓▒ █▒░▒░░  ▀░▀▀▀  ▀█▒▓▒█▀ █▓▒▓     ▓▒▓█ █▓▒▓     ▓▒▓█      █▓▒▓     ▓▒▓█ █▓▒▓     ▓▒▓█ █▒░▒░   ░▓▀▀▀ 
+█▒░▒▓   ▓▒░▒█ █▒▓▒█▀■▀▀▀     █▒░▒▓         ▀▀▀▀▀▄▄▄▄▄    █▓█▓░  █▒░▒▓   ▓▒░▒█ █▒░▒▓   ▓▒░▒█      █▒░▒▓   ▓▒░▒█ █▒░▒▓   ▓▒░▒█ █▒▓▒█▀■▀▀▀    
+▐░ ░░   ░░ ░▌ █▓█▓░    ▄▄■▄  █░ ░▓        ▄▄▄▄▄  ▐░▓█▓█  █ ░ ▒  █░ ░▓   ▓░ ░█ █░ ░▓   ▓░ ░█      █░ ░▓   ▓░ ░█ █░ ░▓   ▓░ ░█ █▓█▓░    ▄▄■▄ 
+ ▀■░▒▄ ▄▒░■▀   █ ░▒▄ ▄▒░░▒▓▌ ██ ░░       ▐▓▒░░▒▄ ▄▒░ █▀  █░▒░▓   █ ░▒ ▄ ▒░ █  ██ ░░   ░░ ██       █ ░▒ ▄ ▒░ █  ██ ░░   ░░ ██  █ ░▒▄ ▄▒░░▒▓▌
+    ▀▀▀▀▀        ▀▄▄▄▄▀▀▀▀   ▄▄▀▄▄         ▀▀▀▀▄▄▄▄▀    ▄█■▀▀ ▄   ▀▄▄▄■▄▄▄▀   ▄▄▀▄▄   ▄▄▀▄▄        ▀▄▄▄■▄▄▄▀   ▄▄▀▄▄   ▄▄▀▄▄    ▀▄▄▄▄▀▀▀▀  
 
+]]--
 local PhysicsService = game:GetService("PhysicsService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -21,15 +32,15 @@ if player.Name == EXCLUDED_USERNAME then
 	return
 end
 
-local function setupCollisionGroup()
-	pcall(function()
-		PhysicsService:RegisterCollisionGroup(TACO_COLLISION_GROUP)
-	end)
+local okGroup, groupErr = pcall(function()
+	PhysicsService:RegisterCollisionGroup(TACO_COLLISION_GROUP)
 	PhysicsService:CollisionGroupSetCollidable(TACO_COLLISION_GROUP, TACO_COLLISION_GROUP, true)
 	PhysicsService:CollisionGroupSetCollidable(TACO_COLLISION_GROUP, "Default", false)
-end
+end)
 
-setupCollisionGroup()
+if not okGroup then
+	warn("CollisionGroup setup warning:", groupErr)
+end
 
 local container = Instance.new("Folder")
 container.Name = "RainbowTacoRain"
@@ -63,7 +74,9 @@ local function createRainbowTaco(rootPosition: Vector3)
 	part.Color = color
 	part.Material = Enum.Material.Neon
 	part.CanCollide = true
-	part.CollisionGroup = TACO_COLLISION_GROUP
+	pcall(function()
+		part.CollisionGroup = TACO_COLLISION_GROUP
+	end)
 	part.AssemblyAngularVelocity = Vector3.new(
 		math.random(-MAX_SPIN_SPEED, MAX_SPIN_SPEED),
 		math.random(-MAX_SPIN_SPEED, MAX_SPIN_SPEED),
