@@ -3,7 +3,7 @@ local PhysicsService = game:GetService("PhysicsService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
-local EXCLUDED_USERNAME = "fefefefe123345"
+local EXCLUDED_USERNAME = "Roblox"
 local PARTS_PER_FRAME = 15
 local PART_LIFETIME = 45
 local SPAWN_RADIUS = 45
